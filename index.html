@@ -1,180 +1,1815 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Meine interaktive Website</title>
-  <style>
-    /* --- Grundlayout --- */
-    body {
-      margin: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background-color: #f0f8ff;
-      color: #333;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DPC - Deutsche Panzer Community</title>
+    <style>
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+        }
 
-    header {
-      background-color: #00796b;
-      color: white;
-      padding: 1.5rem;
-      text-align: center;
-    }
+body {
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+background: #0a0a0a;
+color: #ffffff;
+min-height: 100vh;
+position: relative;
+overflow-x: hidden;
+        }
 
-    nav a {
-      color: white;
-      text-decoration: none;
-      margin: 0 1rem;
-      font-weight: bold;
-      transition: color 0.3s;
-    }
+/* Panzer-ähnlicher abgenutzter Hintergrund */
+body::before {
+content: '';
+position: fixed;
+top: 0;
+left: 0;
+right: 0;
+bottom: 0;
+background: 
+radial-gradient(circle at 15% 25%, rgba(139, 69, 19, 0.3) 0%, transparent 40%),
+radial-gradient(circle at 85% 75%, rgba(105, 105, 105, 0.2) 0%, transparent 50%),
+radial-gradient(circle at 45% 60%, rgba(160, 82, 45, 0.15) 0%, transparent 35%),
+linear-gradient(135deg, rgba(47, 79, 79, 0.8) 0%, rgba(25, 25, 25, 0.9) 50%, rgba(105, 105, 105, 0.7) 100%);
+z-index: -3;
+filter: contrast(1.2) brightness(0.8);
+        }
 
-    nav a:hover {
-      color: #80cbc4;
-    }
+/* Kratzer und Abnutzungseffekte */
+body::after {
+content: '';
+position: fixed;
+top: 0;
+left: 0;
+right: 0;
+bottom: 0;
+background-image: 
+linear-gradient(45deg, transparent 48%, rgba(139, 69, 19, 0.4) 49%, rgba(139, 69, 19, 0.4) 51%, transparent 52%),
+linear-gradient(-45deg, transparent 48%, rgba(105, 105, 105, 0.3) 49%, rgba(105, 105, 105, 0.3) 51%, transparent 52%),
+linear-gradient(90deg, transparent 48%, rgba(160, 82, 45, 0.2) 49%, rgba(160, 82, 45, 0.2) 50%, transparent 51%);
+background-size: 200px 200px, 150px 150px, 300px 300px;
+background-position: 0 0, 50px 50px, 100px 100px;
+z-index: -2;
+opacity: 0.6;
+        }
 
-    main {
-      padding: 2rem;
-      text-align: center;
-    }
+/* Matrix-Effekt Hintergrund */
+.matrix-bg {
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+z-index: -2;
+pointer-events: none;
+opacity: 0.1;
+        }
 
-    h1 {
-      font-size: 2.5rem;
-      margin-bottom: 0.5rem;
-    }
+.matrix-char {
+position: absolute;
+color: #8B4513;
+font-family: 'Courier New', monospace;
+font-size: 14px;
+animation: matrixFall 8s linear infinite;
+        }
 
-    p {
-      font-size: 1.1rem;
-      max-width: 700px;
-      margin: 0 auto 1.5rem auto;
-      line-height: 1.6;
-    }
+@keyframes matrixFall {
+0% { transform: translateY(-100vh); opacity: 1; }
+100% { transform: translateY(100vh); opacity: 0; }
+        }
 
-    button {
-      background-color: #00796b;
-      color: white;
-      border: none;
-      padding: 0.7rem 1.5rem;
-      border-radius: 20px;
-      font-size: 1rem;
-      cursor: pointer;
-      transition: background 0.3s;
-      margin: 0.5rem;
-    }
+/* Erweiterte Partikel */
+.particles {
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+z-index: -2;
+pointer-events: none;
+        }
 
-    button:hover {
-      background-color: #004d40;
-    }
+.particle {
+position: absolute;
+border-radius: 50%;
+animation: float 20s infinite linear;
+        }
 
-    /* --- Kontaktformular --- */
-    form {
-      margin-top: 2rem;
-      display: flex;
-      flex-direction: column;
-      max-width: 400px;
-      margin-left: auto;
-      margin-right: auto;
-    }
+.particle.rust {
+width: 3px;
+height: 3px;
+background: #8B4513;
+box-shadow: 0 0 6px #8B4513;
+        }
 
-    input, textarea {
-      padding: 0.7rem;
-      margin-bottom: 1rem;
-      border-radius: 10px;
-      border: 1px solid #ccc;
-      font-size: 1rem;
-    }
+.particle.metal {
+width: 2px;
+height: 2px;
+background: #696969;
+box-shadow: 0 0 4px #696969;
+        }
 
-    /* --- Footer --- */
-    footer {
-      background-color: #004d40;
-      color: white;
-      text-align: center;
-      padding: 1rem;
-      margin-top: 2rem;
-    }
+.particle.spark {
+width: 1px;
+height: 1px;
+background: #A0522D;
+box-shadow: 0 0 3px #A0522D;
+        }
 
-    /* --- Fun Feature Box --- */
-    #funBox {
-      margin: 2rem auto;
-      padding: 1rem;
-      border: 2px dashed #00796b;
-      max-width: 300px;
-      border-radius: 15px;
-    }
+@keyframes float {
+0% {
+transform: translateY(100vh) translateX(0px) rotate(0deg);
+opacity: 0;
+            }
+10% {
+opacity: 1;
+            }
+90% {
+opacity: 1;
+            }
+100% {
+transform: translateY(-100px) translateX(200px) rotate(360deg);
+opacity: 0;
+            }
+        }
 
-    /* Responsive */
-    @media (max-width: 600px) {
-      h1 { font-size: 2rem; }
-      nav a { display: block; margin: 0.5rem 0; }
-    }
-  </style>
+/* Erweiterte Tank-Animationen */
+.tank-bg {
+position: fixed;
+width: 100%;
+height: 100%;
+top: 0;
+left: 0;
+z-index: -1;
+opacity: 0.15;
+pointer-events: none;
+        }
+
+.tank-silhouette {
+position: absolute;
+opacity: 0.3;
+animation: tankMove 25s ease-in-out infinite;
+        }
+
+@keyframes tankMove {
+0%, 100% { transform: translateX(0px) rotate(0deg); }
+25% { transform: translateX(50px) rotate(2deg); }
+50% { transform: translateX(30px) rotate(-1deg); }
+75% { transform: translateX(-20px) rotate(1deg); }
+        }
+
+.tank1 {
+bottom: 10%;
+left: 5%;
+width: 250px;
+height: 100px;
+background: linear-gradient(90deg, transparent, #8B4513, #A0522D, transparent);
+clip-path: polygon(10% 50%, 30% 30%, 50% 30%, 60% 20%, 80% 20%, 90% 50%, 85% 70%, 15% 70%);
+animation-delay: 0s;
+        }
+
+.tank2 {
+top: 20%;
+right: 10%;
+width: 200px;
+height: 80px;
+background: linear-gradient(90deg, transparent, #696969, #8B4513, transparent);
+clip-path: polygon(15% 50%, 25% 25%, 55% 25%, 70% 15%, 85% 15%, 90% 50%, 80% 75%, 20% 75%);
+animation-delay: 12s;
+        }
+
+.tank3 {
+bottom: 60%;
+left: 80%;
+width: 180px;
+height: 70px;
+background: linear-gradient(90deg, transparent, #A0522D, transparent);
+clip-path: polygon(20% 60%, 40% 40%, 60% 40%, 70% 30%, 90% 30%, 85% 60%, 75% 80%, 25% 80%);
+animation-delay: 8s;
+        }
+
+/* Header mit erweiterten Effekten */
+.header {
+background: linear-gradient(135deg, rgba(47, 79, 79, 0.95) 0%, rgba(25, 25, 25, 0.95) 50%, rgba(105, 105, 105, 0.95) 100%);
+padding: 2rem;
+box-shadow: 
+0 4px 30px rgba(139, 69, 19, 0.4), 
+inset 0 1px 0 rgba(160, 82, 45, 0.3),
+inset 0 -2px 10px rgba(0, 0, 0, 0.5);
+border-bottom: 3px solid #8B4513;
+backdrop-filter: blur(15px);
+position: relative;
+overflow: hidden;
+border-top: 2px solid rgba(105, 105, 105, 0.6);
+        }
+
+.header::before {
+content: '🎖️';
+position: absolute;
+top: 1rem;
+left: 2rem;
+font-size: 2rem;
+opacity: 0.4;
+filter: sepia(1) hue-rotate(25deg);
+        }
+
+.header::after {
+content: '';
+position: absolute;
+top: 0;
+left: -100%;
+width: 100%;
+height: 100%;
+background: linear-gradient(90deg, transparent, rgba(160, 82, 45, 0.2), transparent);
+animation: shine 4s ease-in-out infinite;
+        }
+
+@keyframes shine {
+0% { left: -100%; }
+100% { left: 100%; }
+        }
+
+.login-btn {
+position: absolute;
+top: 1.5rem;
+right: 2rem;
+background: rgba(139, 69, 19, 0.3);
+color: #D2B48C;
+border: 2px solid rgba(160, 82, 45, 0.6);
+padding: 0.5rem 1rem;
+cursor: pointer;
+border-radius: 4px;
+font-weight: 600;
+transition: all 0.3s ease;
+font-size: 0.9rem;
+backdrop-filter: blur(5px);
+box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+.login-btn:hover {
+background: rgba(160, 82, 45, 0.4);
+border-color: rgba(139, 69, 19, 0.8);
+transform: translateY(-2px);
+box-shadow: 0 5px 15px rgba(139, 69, 19, 0.4);
+        }
+
+.logo {
+text-align: center;
+margin-bottom: 2rem;
+position: relative;
+        }
+
+.logo h1 {
+font-size: 3.5rem;
+color: #D2B48C;
+text-shadow: 
+0 0 20px rgba(160, 82, 45, 0.6),
+2px 2px 4px rgba(0, 0, 0, 0.8);
+letter-spacing: 4px;
+font-weight: 900;
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 1rem;
+position: relative;
+filter: contrast(1.2);
+        }
+
+.logo h1::before {
+content: '🛡️';
+filter: sepia(1) hue-rotate(25deg) brightness(0.8);
+        }
+
+.logo h1::after {
+content: '⚔️';
+filter: sepia(1) hue-rotate(25deg) brightness(0.8);
+        }
+
+.logo p {
+color: #A0522D;
+font-size: 1.2rem;
+margin-top: 0.5rem;
+letter-spacing: 3px;
+text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+        }
+
+/* Erweiterte Navigation */
+.nav-tabs {
+display: flex;
+justify-content: center;
+gap: 1rem;
+flex-wrap: wrap;
+        }
+
+.tab-btn {
+background: linear-gradient(135deg, rgba(47, 79, 79, 0.8) 0%, rgba(25, 25, 25, 0.9) 100%);
+color: #D2B48C;
+border: 2px solid #8B4513;
+padding: 1rem 2rem;
+font-size: 1.1rem;
+cursor: pointer;
+transition: all 0.3s ease;
+border-radius: 4px;
+font-weight: 600;
+text-transform: uppercase;
+letter-spacing: 1px;
+position: relative;
+overflow: hidden;
+box-shadow: 
+inset 0 1px 0 rgba(255, 255, 255, 0.1),
+0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+
+.tab-btn::before {
+content: '';
+position: absolute;
+top: 0;
+left: -100%;
+width: 100%;
+height: 100%;
+background: linear-gradient(90deg, transparent, rgba(160, 82, 45, 0.3), transparent);
+transition: left 0.5s;
+        }
+
+.tab-btn:hover::before {
+left: 100%;
+        }
+
+.tab-btn:hover {
+background: linear-gradient(135deg, #8B4513 0%, #A0522D 100%);
+color: #F5DEB3;
+transform: translateY(-3px);
+box-shadow: 0 8px 25px rgba(139, 69, 19, 0.4);
+        }
+
+.tab-btn.active {
+background: linear-gradient(135deg, #8B4513 0%, #A0522D 100%);
+color: #F5DEB3;
+box-shadow: 0 4px 15px rgba(139, 69, 19, 0.5);
+        }
+
+.container {
+max-width: 1400px;
+margin: 2rem auto;
+padding: 0 2rem;
+        }
+
+.content-section {
+display: none;
+        }
+
+.content-section.active {
+display: block;
+animation: fadeInSlide 0.6s ease;
+        }
+
+@keyframes fadeInSlide {
+from {
+opacity: 0;
+transform: translateY(30px);
+            }
+to {
+opacity: 1;
+transform: translateY(0);
+            }
+        }
+
+.section-header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 2rem;
+position: relative;
+        }
+
+.section-header::after {
+content: '';
+position: absolute;
+bottom: -10px;
+left: 0;
+width: 100px;
+height: 3px;
+background: linear-gradient(90deg, #8B4513, transparent);
+        }
+
+.add-btn {
+background: linear-gradient(135deg, #8B4513 0%, #A0522D 100%);
+color: #F5DEB3;
+border: none;
+padding: 0.8rem 1.5rem;
+cursor: pointer;
+border-radius: 4px;
+font-weight: 700;
+transition: all 0.3s ease;
+display: none;
+position: relative;
+overflow: hidden;
+box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+
+.add-btn::before {
+content: '';
+position: absolute;
+top: 50%;
+left: 50%;
+width: 0;
+height: 0;
+background: rgba(255, 255, 255, 0.2);
+border-radius: 50%;
+transition: all 0.3s ease;
+transform: translate(-50%, -50%);
+        }
+
+.add-btn:hover::before {
+width: 300px;
+height: 300px;
+        }
+
+.add-btn.visible {
+display: inline-block;
+        }
+
+.add-btn:hover {
+transform: scale(1.05) translateY(-2px);
+box-shadow: 0 8px 25px rgba(139, 69, 19, 0.6);
+        }
+
+.application-item {
+background: rgba(25, 25, 25, 0.8);
+border: 1px solid #A0522D;
+border-radius: 4px;
+padding: 1rem;
+margin-bottom: 1rem;
+position: relative;
+z-index: 1;
+        }
+
+.application-header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 0.5rem;
+        }
+
+.application-name {
+color: #D2B48C;
+font-weight: bold;
+        }
+
+.application-date {
+color: #A0522D;
+font-size: 0.9rem;
+        }
+
+.application-details {
+color: #cccccc;
+font-size: 0.9rem;
+margin-bottom: 1rem;
+        }
+
+.application-actions {
+display: flex;
+gap: 0.5rem;
+        }
+
+.btn-approve {
+background: linear-gradient(135deg, #228B22 0%, #32CD32 100%);
+color: white;
+border: none;
+padding: 0.5rem 1rem;
+border-radius: 4px;
+cursor: pointer;
+font-weight: 600;
+transition: all 0.3s ease;
+        }
+
+.btn-approve:hover {
+background: linear-gradient(135deg, #32CD32 0%, #228B22 100%);
+transform: translateY(-2px);
+        }
+
+.btn-reject {
+background: linear-gradient(135deg, #DC143C 0%, #FF6347 100%);
+color: white;
+border: none;
+padding: 0.5rem 1rem;
+border-radius: 4px;
+cursor: pointer;
+font-weight: 600;
+transition: all 0.3s ease;
+        }
+
+.btn-reject:hover {
+background: linear-gradient(135deg, #FF6347 0%, #DC143C 100%);
+transform: translateY(-2px);
+        }
+
+.gallery-item {
+background: linear-gradient(135deg, rgba(47, 79, 79, 0.9) 0%, rgba(25, 25, 25, 0.9) 100%);
+border: 2px solid #8B4513;
+border-radius: 8px;
+overflow: hidden;
+transition: all 0.3s ease;
+cursor: pointer;
+box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+.gallery-item:hover {
+transform: translateY(-10px);
+box-shadow: 0 15px 40px rgba(139, 69, 19, 0.3);
+        }
+
+.gallery-image {
+width: 100%;
+height: 200px;
+background: linear-gradient(45deg, #2F4F4F, #696969);
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 3rem;
+color: #D2B48C;
+        }
+
+.gallery-info {
+padding: 1.5rem;
+        }
+
+.gallery-title {
+color: #D2B48C;
+font-size: 1.3rem;
+font-weight: bold;
+margin-bottom: 0.5rem;
+        }
+
+.gallery-desc {
+color: #cccccc;
+line-height: 1.5;
+        }
+
+/* Events Sektion */
+.events-timeline {
+position: relative;
+padding: 2rem 0;
+        }
+
+.events-timeline::before {
+content: '';
+position: absolute;
+left: 50%;
+top: 0;
+bottom: 0;
+width: 4px;
+background: linear-gradient(180deg, #8B4513 0%, #A0522D 50%, #8B4513 100%);
+transform: translateX(-50%);
+        }
+
+.event-item {
+display: flex;
+margin-bottom: 3rem;
+position: relative;
+        }
+
+.event-item:nth-child(odd) {
+flex-direction: row;
+        }
+
+.event-item:nth-child(even) {
+flex-direction: row-reverse;
+        }
+
+.event-content {
+width: 45%;
+background: linear-gradient(135deg, rgba(47, 79, 79, 0.9) 0%, rgba(25, 25, 25, 0.9) 100%);
+padding: 2rem;
+border-radius: 8px;
+border: 2px solid #8B4513;
+transition: all 0.3s ease;
+position: relative;
+box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+.event-content:hover {
+transform: scale(1.05);
+box-shadow: 0 15px 40px rgba(139, 69, 19, 0.3);
+        }
+
+.event-marker {
+width: 30px;
+height: 30px;
+background: #8B4513;
+border: 5px solid #1a1a1a;
+border-radius: 50%;
+position: absolute;
+left: 50%;
+transform: translateX(-50%);
+box-shadow: 0 0 20px rgba(139, 69, 19, 0.6);
+        }
+
+.event-date {
+color: #A0522D;
+font-weight: bold;
+font-size: 1.1rem;
+margin-bottom: 1rem;
+        }
+
+.event-title {
+color: #D2B48C;
+font-size: 1.4rem;
+font-weight: bold;
+margin-bottom: 1rem;
+        }
+
+.event-desc {
+color: #cccccc;
+line-height: 1.6;
+        }
+
+/* Ankündigungen */
+.announcements-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+gap: 2rem;
+        }
+
+.announcement-card {
+background: linear-gradient(135deg, rgba(47, 79, 79, 0.9) 0%, rgba(25, 25, 25, 0.9) 100%);
+border: 2px solid #8B4513;
+border-radius: 8px;
+padding: 2rem;
+transition: all 0.3s ease;
+box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+backdrop-filter: blur(10px);
+position: relative;
+overflow: hidden;
+        }
+
+.announcement-card::before {
+content: '🎯';
+position: absolute;
+top: 1rem;
+right: 1rem;
+font-size: 1.5rem;
+opacity: 0.3;
+filter: sepia(1) hue-rotate(25deg);
+        }
+
+.announcement-card:hover {
+transform: translateY(-8px);
+box-shadow: 0 12px 35px rgba(139, 69, 19, 0.3);
+border-color: #A0522D;
+        }
+
+.announcement-card h3 {
+color: #D2B48C;
+margin-bottom: 1rem;
+font-size: 1.5rem;
+border-bottom: 2px solid #8B4513;
+padding-bottom: 0.5rem;
+        }
+
+.announcement-card .date {
+color: #A0522D;
+font-size: 0.9rem;
+margin-bottom: 1rem;
+        }
+
+.announcement-card p {
+color: #cccccc;
+line-height: 1.6;
+        }
+
+.delete-btn {
+position: absolute;
+top: 1rem;
+right: 1rem;
+background: #DC143C;
+color: white;
+border: none;
+padding: 0.3rem 0.6rem;
+cursor: pointer;
+border-radius: 4px;
+font-size: 0.8rem;
+display: none;
+z-index: 2;
+transition: all 0.3s ease;
+        }
+
+.delete-btn:hover {
+background: #FF6347;
+transform: scale(1.1);
+        }
+
+.delete-btn.visible {
+display: block;
+        }
+
+/* Timeline Styles */
+.timeline {
+position: relative;
+padding: 2rem 0;
+        }
+
+.timeline::before {
+content: '';
+position: absolute;
+left: 50%;
+top: 0;
+bottom: 0;
+width: 4px;
+background: linear-gradient(180deg, #8B4513 0%, #A0522D 100%);
+transform: translateX(-50%);
+        }
+
+.timeline-item {
+display: flex;
+margin-bottom: 3rem;
+position: relative;
+        }
+
+.timeline-item:nth-child(odd) {
+flex-direction: row;
+        }
+
+.timeline-item:nth-child(even) {
+flex-direction: row-reverse;
+        }
+
+.timeline-content {
+width: 45%;
+background: linear-gradient(135deg, rgba(47, 79, 79, 0.9) 0%, rgba(25, 25, 25, 0.9) 100%);
+padding: 2rem;
+border-radius: 8px;
+border: 2px solid #8B4513;
+box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+transition: all 0.3s ease;
+backdrop-filter: blur(10px);
+position: relative;
+overflow: hidden;
+        }
+
+.timeline-content:hover {
+transform: scale(1.05);
+box-shadow: 0 15px 40px rgba(139, 69, 19, 0.3);
+        }
+
+.timeline-marker {
+width: 24px;
+height: 24px;
+background: #8B4513;
+border: 4px solid #1a1a1a;
+border-radius: 50%;
+position: absolute;
+left: 50%;
+transform: translateX(-50%);
+box-shadow: 0 0 20px rgba(139, 69, 19, 0.6);
+        }
+
+.timeline-content h3 {
+color: #D2B48C;
+margin-bottom: 0.5rem;
+font-size: 1.5rem;
+        }
+
+.timeline-content .year {
+color: #A0522D;
+font-weight: 700;
+font-size: 1.2rem;
+margin-bottom: 1rem;
+        }
+
+.timeline-content p {
+color: #cccccc;
+line-height: 1.6;
+        }
+
+/* Discord Integration erweitert */
+.discord-section {
+background: linear-gradient(135deg, rgba(88, 101, 242, 0.15) 0%, rgba(47, 79, 79, 0.9) 100%);
+border: 2px solid #5865f2;
+border-radius: 8px;
+padding: 2rem;
+margin-bottom: 2rem;
+position: relative;
+overflow: hidden;
+box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+.discord-header {
+display: flex;
+align-items: center;
+gap: 1rem;
+margin-bottom: 1.5rem;
+position: relative;
+z-index: 1;
+        }
+
+.discord-icon {
+font-size: 2rem;
+        }
+
+.discord-stats {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+gap: 1rem;
+margin-top: 1rem;
+position: relative;
+z-index: 1;
+        }
+
+.discord-stat {
+background: rgba(88, 101, 242, 0.2);
+padding: 1rem;
+border-radius: 8px;
+text-align: center;
+border: 1px solid rgba(88, 101, 242, 0.3);
+transition: all 0.3s ease;
+        }
+
+.discord-stat:hover {
+background: rgba(88, 101, 242, 0.3);
+transform: translateY(-5px);
+        }
+
+.discord-stat-number {
+font-size: 2rem;
+font-weight: bold;
+color: #5865f2;
+        }
+
+.discord-stat-label {
+color: #cccccc;
+margin-top: 0.5rem;
+        }
+
+/* Team Section erweitert */
+.team-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+gap: 2rem;
+        }
+
+.team-member {
+background: linear-gradient(135deg, rgba(47, 79, 79, 0.9) 0%, rgba(25, 25, 25, 0.9) 100%);
+border: 2px solid #8B4513;
+border-radius: 8px;
+padding: 2rem;
+text-align: center;
+transition: all 0.3s ease;
+position: relative;
+overflow: hidden;
+box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+.team-member:hover {
+transform: translateY(-15px) scale(1.02);
+box-shadow: 0 20px 50px rgba(139, 69, 19, 0.3);
+        }
+
+.team-avatar {
+width: 120px;
+height: 120px;
+border-radius: 50%;
+background: linear-gradient(45deg, #8B4513, #A0522D);
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 3.5rem;
+margin: 0 auto 1rem;
+position: relative;
+z-index: 1;
+filter: sepia(0.3) hue-rotate(25deg);
+        }
+
+.team-name {
+color: #D2B48C;
+font-size: 1.5rem;
+font-weight: bold;
+margin-bottom: 0.5rem;
+position: relative;
+z-index: 1;
+        }
+
+.team-role {
+color: #A0522D;
+font-weight: 600;
+margin-bottom: 1rem;
+position: relative;
+z-index: 1;
+        }
+
+.team-description {
+color: #cccccc;
+line-height: 1.6;
+position: relative;
+z-index: 1;
+        }
+
+/* Social Links erweitert */
+.social-section {
+background: linear-gradient(135deg, rgba(47, 79, 79, 0.9) 0%, rgba(25, 25, 25, 0.9) 100%);
+border: 2px solid #8B4513;
+border-radius: 8px;
+padding: 2rem;
+text-align: center;
+box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+.social-links {
+display: flex;
+justify-content: center;
+gap: 2rem;
+flex-wrap: wrap;
+margin-top: 2rem;
+        }
+
+.social-link {
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 0.5rem;
+padding: 1.5rem;
+background: rgba(139, 69, 19, 0.2);
+border: 2px solid rgba(160, 82, 45, 0.4);
+border-radius: 8px;
+text-decoration: none;
+color: #D2B48C;
+transition: all 0.3s ease;
+min-width: 120px;
+position: relative;
+overflow: hidden;
+        }
+
+.social-link:hover {
+background: rgba(160, 82, 45, 0.3);
+border-color: #8B4513;
+transform: translateY(-8px) scale(1.05);
+box-shadow: 0 15px 35px rgba(139, 69, 19, 0.3);
+        }
+
+.social-icon {
+font-size: 2.5rem;
+margin-bottom: 0.5rem;
+filter: sepia(0.3) hue-rotate(25deg);
+        }
+
+.social-name {
+font-weight: 600;
+font-size: 1.1rem;
+        }
+
+/* Modal Styles erweitert */
+.modal {
+display: none;
+position: fixed;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background: rgba(0, 0, 0, 0.9);
+z-index: 1000;
+justify-content: center;
+align-items: center;
+backdrop-filter: blur(5px);
+        }
+
+.modal.active {
+display: flex;
+animation: modalFadeIn 0.4s ease;
+        }
+
+@keyframes modalFadeIn {
+from {
+opacity: 0;
+backdrop-filter: blur(0px);
+            }
+to {
+opacity: 1;
+backdrop-filter: blur(5px);
+            }
+        }
+
+.modal-content {
+background: linear-gradient(135deg, rgba(47, 79, 79, 0.98) 0%, rgba(25, 25, 25, 0.98) 100%);
+padding: 3rem;
+border-radius: 8px;
+border: 3px solid #8B4513;
+box-shadow: 0 15px 50px rgba(139, 69, 19, 0.4);
+max-width: 500px;
+width: 90%;
+backdrop-filter: blur(10px);
+position: relative;
+overflow: hidden;
+animation: modalSlideIn 0.4s ease;
+        }
+
+@keyframes modalSlideIn {
+from {
+transform: translateY(-50px) scale(0.9);
+opacity: 0;
+            }
+to {
+transform: translateY(0) scale(1);
+opacity: 1;
+            }
+        }
+
+.modal-content h2 {
+color: #D2B48C;
+margin-bottom: 2rem;
+text-align: center;
+font-size: 2rem;
+position: relative;
+z-index: 1;
+        }
+
+.form-group {
+margin-bottom: 1.5rem;
+position: relative;
+z-index: 1;
+        }
+
+.form-group label {
+display: block;
+color: #D2B48C;
+margin-bottom: 0.5rem;
+font-weight: 600;
+        }
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+width: 100%;
+padding: 0.8rem;
+background: rgba(25, 25, 25, 0.9);
+border: 2px solid #8B4513;
+border-radius: 4px;
+color: #ffffff;
+font-size: 1rem;
+font-family: inherit;
+transition: all 0.3s ease;
+        }
+
+.form-group textarea {
+min-height: 100px;
+resize: vertical;
+        }
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+outline: none;
+border-color: #A0522D;
+box-shadow: 0 0 15px rgba(160, 82, 45, 0.3);
+background: rgba(25, 25, 25, 1);
+        }
+
+.form-buttons {
+display: flex;
+gap: 1rem;
+margin-top: 2rem;
+position: relative;
+z-index: 1;
+        }
+
+.form-buttons button {
+flex: 1;
+padding: 1rem;
+border: none;
+border-radius: 4px;
+cursor: pointer;
+font-weight: 700;
+text-transform: uppercase;
+transition: all 0.3s ease;
+position: relative;
+overflow: hidden;
+        }
+
+.btn-submit {
+background: linear-gradient(135deg, #8B4513 0%, #A0522D 100%);
+color: #F5DEB3;
+        }
+
+.btn-cancel {
+background: #333333;
+color: #ffffff;
+border: 2px solid #666666;
+        }
+
+.btn-submit:hover, .btn-cancel:hover {
+transform: translateY(-3px);
+box-shadow: 0 6px 20px rgba(139, 69, 19, 0.4);
+        }
+
+.error-message {
+color: #DC143C;
+text-align: center;
+margin-top: 1rem;
+display: none;
+position: relative;
+z-index: 1;
+        }
+
+.form-row {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+gap: 1rem;
+margin-bottom: 1rem;
+        }
+
+/* Footer Styles */
+.footer {
+background: linear-gradient(135deg, rgba(47, 79, 79, 0.95) 0%, rgba(25, 25, 25, 0.95) 100%);
+border-top: 3px solid #8B4513;
+padding: 3rem 2rem 2rem;
+margin-top: 4rem;
+position: relative;
+overflow: hidden;
+        }
+
+.footer::before {
+content: '';
+position: absolute;
+top: 0;
+left: 0;
+right: 0;
+height: 2px;
+background: linear-gradient(90deg, transparent, #A0522D, transparent);
+        }
+
+.footer-content {
+max-width: 1400px;
+margin: 0 auto;
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+gap: 3rem;
+        }
+
+.footer-section h3 {
+color: #D2B48C;
+font-size: 1.5rem;
+margin-bottom: 1.5rem;
+border-bottom: 2px solid #8B4513;
+padding-bottom: 0.5rem;
+        }
+
+.footer-section p,
+.footer-section li {
+color: #cccccc;
+line-height: 1.6;
+margin-bottom: 0.5rem;
+        }
+
+.footer-section ul {
+list-style: none;
+        }
+
+.footer-section a {
+color: #A0522D;
+text-decoration: none;
+transition: color 0.3s ease;
+        }
+
+.footer-section a:hover {
+color: #D2B48C;
+        }
+
+.footer-bottom {
+text-align: center;
+margin-top: 2rem;
+padding-top: 2rem;
+border-top: 1px solid rgba(160, 82, 45, 0.3);
+color: #A0522D;
+        }
+
+.impressum-section {
+background: linear-gradient(135deg, rgba(47, 79, 79, 0.9) 0%, rgba(25, 25, 25, 0.9) 100%);
+border: 2px solid #8B4513;
+border-radius: 8px;
+padding: 2rem;
+margin-bottom: 2rem;
+box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+.impressum-section h2 {
+color: #D2B48C;
+font-size: 2rem;
+margin-bottom: 2rem;
+border-bottom: 3px solid #8B4513;
+padding-bottom: 1rem;
+        }
+
+.impressum-section h3 {
+color: #A0522D;
+font-size: 1.3rem;
+margin: 1.5rem 0 1rem 0;
+        }
+
+.impressum-section p {
+color: #cccccc;
+line-height: 1.6;
+margin-bottom: 1rem;
+        }
+
+.impressum-section strong {
+color: #D2B48C;
+        }
+
+/* Responsive Design erweitert */
+@media (max-width: 768px) {
+.timeline::before {
+left: 20px;
+            }
+
+.timeline-item {
+flex-direction: column !important;
+            }
+
+.timeline-content {
+width: calc(100% - 60px);
+margin-left: 60px;
+            }
+
+.timeline-marker {
+left: 20px;
+            }
+
+.login-btn {
+position: static;
+margin: 1rem auto;
+display: block;
+width: fit-content;
+            }
+
+.logo h1 {
+font-size: 2.5rem;
+            }
+
+.social-links {
+gap: 1rem;
+            }
+
+.team-grid {
+grid-template-columns: 1fr;
+            }
+
+.nav-tabs {
+gap: 0.5rem;
+            }
+
+.tab-btn {
+padding: 0.8rem 1.5rem;
+font-size: 1rem;
+            }
+
+.events-timeline::before {
+left: 20px;
+            }
+
+.event-item {
+flex-direction: column !important;
+            }
+
+.event-content {
+width: calc(100% - 60px);
+margin-left: 60px;
+            }
+
+.event-marker {
+left: 20px;
+            }
+
+.footer-content {
+grid-template-columns: 1fr;
+gap: 2rem;
+            }
+        }
+
+@media (max-width: 480px) {
+.container {
+padding: 0 1rem;
+            }
+
+.header {
+padding: 1rem;
+            }
+
+.logo h1 {
+font-size: 2rem;
+flex-direction: column;
+gap: 0.5rem;
+            }
+
+.modal-content {
+padding: 2rem;
+margin: 1rem;
+            }
+
+.form-buttons {
+flex-direction: column;
+            }
+
+.footer {
+padding: 2rem 1rem 1rem;
+            }
+        }
+    </style>
 </head>
+
 <body>
+    <!-- Matrix Background -->
+    <div class="matrix-bg" id="matrixBg"></div>
 
-  <header>
-    <h1>Willkommen auf meiner interaktiven Website</h1>
-    <nav>
-      <a href="#about">Über mich</a>
-      <a href="#contact">Kontakt</a>
-      <a href="#fun">Fun</a>
-    </nav>
-  </header>
+    <!-- Erweiterte Partikel -->
+    <div class="particles" id="particles"></div>
 
-  <main>
-    <section id="about">
-      <h2>Über mich</h2>
-      <p>Dies ist eine kleine, interaktive Website. Du kannst Buttons klicken, das Kontaktformular benutzen oder ein kleines Fun-Feature ausprobieren. Alles ist minimalistisch und modern gestaltet.</p>
-    </section>
+    <div class="tank-bg">
+        <div class="tank-silhouette tank1"></div>
+        <div class="tank-silhouette tank2"></div>
+        <div class="tank-silhouette tank3"></div>
+    </div>
 
-    <section id="fun">
-      <h2>Fun Feature</h2>
-      <div id="funBox">
-        <p>Du hast <span id="clickCount">0</span> Mal geklickt!</p>
-        <button onclick="increaseCount()">Klick mich!</button>
-        <button onclick="changeColor()">Farbwechsel</button>
-      </div>
-    </section>
+    <div class="header">
+        <div class="logo">
+            <h1>DPC</h1>
+            <p>Deutsche Panzer Community</p>
+        </div>
+        <div class="nav-tabs">
+            <button class="tab-btn active" onclick="showTab('announcements')">📢 Infos</button>
+            <button class="tab-btn" onclick="showTab('roadmap')">🛣️ Roadmap</button>
+            <button class="tab-btn" onclick="showTab('discord')">💬 Discord</button>
+            <button class="tab-btn" onclick="showTab('social')">🌐 Social</button>
+            <button class="tab-btn" onclick="showTab('impressum')">📋 Impressum</button>
+        </div>
+    </div>
 
-    <section id="contact">
-      <h2>Kontaktformular</h2>
-      <form onsubmit="submitForm(event)">
-        <input type="text" id="name" placeholder="Dein Name" required>
-        <input type="email" id="email" placeholder="Deine E-Mail" required>
-        <textarea id="message" rows="4" placeholder="Deine Nachricht" required></textarea>
-        <button type="submit">Senden</button>
-      </form>
-      <p id="formMessage"></p>
-    </section>
-  </main>
+    <div class="container">
+        <!-- Ankündigungen Section -->
+        <div id="announcements" class="content-section active">
+            <div class="section-header">
+                <h2 style="color: #D2B48C;">Alle Informationen</h2>
+            </div>
+            <div class="announcements-grid" id="announcementsGrid">
+                <div class="announcement-card">
+                    <button class="delete-btn" onclick="deleteAnnouncement(this)">❌</button>
+                    <h3>🎯 Willkommen bei DPC!</h3>
+                    <div class="date">30. Oktober 2025</div>
+                    <p>Herzlich willkommen bei der Deutschen Panzer Community! Wir sind ein aktiver World of Tanks Clan mit Fokus auf Teamplay und gemeinsamen Spaß am Spiel.</p>
+                </div>
+                <div class="announcement-card">
+                    <button class="delete-btn" onclick="deleteAnnouncement(this)">❌</button>
+                    <h3>⚔️ Clan Wars Event</h3>
+                    <div class="date">28. Oktober 2025</div>
+                    <p>Nächstes Wochenende findet unser großes Clan Wars Event statt! Alle Mitglieder sind eingeladen, gemeinsam um Territorien zu kämpfen. Anmeldung im Discord!</p>
+                </div>
+                <div class="announcement-card">
+                    <button class="delete-btn" onclick="deleteAnnouncement(this)">❌</button>
+                    <h3>🏆 Turnierplanung</h3>
+                    <div class="date">25. Oktober 2025</div>
+                    <p>Wir planen die Teilnahme am großen EU-Turnier im November. Training beginnt diese Woche - jeder ist willkommen!</p>
+                </div>
+            </div>
+        </div>
 
-  <footer>
-    &copy; 2026 Meine interaktive Website
-  </footer>
+        <!-- Roadmap Section -->
+        <div id="roadmap" class="content-section">
+            <div class="section-header">
+                <h2 style="color: #D2B48C;">Unsere Geschichte</h2>
+                <button class="add-btn" id="addRoadmapBtn" onclick="showAddRoadmap()">➕ Neuer Meilenstein</button>
+            </div>
+            <div class="timeline" id="timelineContainer">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <button class="delete-btn" onclick="deleteRoadmapItem(this)">❌</button>
+                        <div class="year">2025 - Heute</div>
+                        <h3>Wachstum & Erfolge</h3>
+                        <p>DPC ist jetzt eine etablierte Community mit über 150 aktiven Mitgliedern. Wir nehmen regelmäßig an Turnieren teil und haben uns einen Namen in der deutschen WoT-Szene gemacht.</p>
+                    </div>
+                    <div class="timeline-marker"></div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <button class="delete-btn" onclick="deleteRoadmapItem(this)">❌</button>
+                        <div class="year">2024</div>
+                        <h3>Erster Turniersieg</h3>
+                        <p>Unser Clan gewann sein erstes größeres Turnier! Dies markierte einen Wendepunkt in unserer Geschichte und motivierte viele neue Spieler, sich uns anzuschließen.</p>
+                    </div>
+                    <div class="timeline-marker"></div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <button class="delete-btn" onclick="deleteRoadmapItem(this)">❌</button>
+                        <div class="year">2023</div>
+                        <h3>Clan Wars Durchbruch</h3>
+                        <p>Wir starteten erfolgreich in die Clan Wars und eroberten unser erstes Territorium. Das Teamplay wurde stark verbessert durch regelmäßige Trainingseinheiten.</p>
+                    </div>
+                    <div class="timeline-marker"></div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <button class="delete-btn" onclick="deleteRoadmapItem(this)">❌</button>
+                        <div class="year">2021</div>
+                        <h3>Die Gründung</h3>
+                        <p>Eine Gruppe passionierter World of Tanks Spieler beschloss, die Deutsche Panzer Community zu gründen. Mit dem Ziel, eine freundliche und kompetitive Umgebung zu schaffen.</p>
+                    </div>
+                    <div class="timeline-marker"></div>
+                </div>
+            </div>
+        </div>
 
-  <script>
-    // --- Fun Feature JS ---
-    let count = 0;
-    function increaseCount() {
-      count++;
-      document.getElementById('clickCount').innerText = count;
-    }
+        <!-- Discord Section -->
+        <div id="discord" class="content-section">
+            <div class="section-header">
+                <h2 style="color: #D2B48C;">Discord Community</h2>
+            </div>
+            <div class="discord-section">
+                <div class="discord-header">
+                    <div class="discord-icon">💬</div>
+                    <div>
+                        <h3 style="color: #5865f2; margin-bottom: 0.5rem;">Tritt unserem Discord bei!</h3>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 2rem;">
+                    <a href="https://discord.gg/AdDzVvvv" target="_blank" style="
+                        display: inline-block;
+                        background: linear-gradient(135deg, #5865f2 0%, #7289da 100%);
+                        color: white;
+                        padding: 1rem 2rem;
+                        border-radius: 4px;
+                        text-decoration: none;
+                        font-weight: bold;
+                        transition: all 0.3s ease;
+                    " onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 20px rgba(88, 101, 242, 0.4)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">
+                        🚀 Discord beitreten
+                    </a>
+                </div>
+                <div style="display:flex;justify-content:center;">
+                    <div class="discord-widget" style="max-width:520px;width:100%;border:1px solid rgba(255,255,255,0.06);border-radius:10px;overflow:hidden;padding:6px;background:rgba(0,0,0,0.35);box-shadow:0 8px 30px rgba(0,0,0,0.5);">
+                        <iframe src="https://discord.com/widget?id=1403811268892295338&theme=dark"
+                            width="500" height="650" allowtransparency="true" frameborder="0"
+                            sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"
+                            style="display:block;border:0;background:transparent;">
+                        </iframe>
+                    </div>
+               </div>
+            </div>
+        </div>
 
-    function changeColor() {
-      const colors = ['#e0f7fa', '#ffe0b2', '#dcedc8', '#f8bbd0', '#fff9c4'];
-      const funBox = document.getElementById('funBox');
-      funBox.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-    }
+        <!-- Social Section -->
+        <div id="social" class="content-section">
+            <div class="section-header">
+                <h2 style="color: #D2B48C;">Social Media Links</h2>
+            </div>
+            <div class="social-section">
+                <h3 style="color: #D2B48C; margin-bottom: 1rem; font-size: 1.8rem;">Bleibt auf dem laufendem um nichts zu verpassen</h3>
+                <p style="color: #cccccc; margin-bottom: 2rem; line-height: 1.6;">
+                    Verpasse keine Updates, Events oder Community-Highlights! Folge der Deutschen Panzer Community auf unseren Social Media Kanälen.
+                </p>
+                <div class="social-links">
+                    <a href="https://discord.gg/AdDzVvvv" target="_blank" class="social-link">
+                        <div class="social-icon">💬</div>
+                        <div class="social-name">Discord</div>
+                    </a>
+                   <a href="https://www.youtube.com/@DeutschePanzerCommunity" target="_blank" class="social-link">
+                        <div class="social-icon">📺</div>
+                        <div class="social-name">YouTube</div>
+                    </a>
+                    <a href="https://www.twitch.tv/dpc_community" target="_blank" class="social-link">
+                        <div class="social-icon">🎮</div>
+                        <div class="social-name">Twitch</div>
+                    </a>
+                    <a href="https://www.instagram.com/deutsche_panzer_community/" target="_blank" class="social-link">
+                        <div class="social-icon">📸</div>
+                        <div class="social-name">Instagram</div>
+                    </a>
+                </div>
+            </div>
+        </div>
 
-    // --- Kontaktformular JS ---
-    function submitForm(event) {
-      event.preventDefault();
-      const name = document.getElementById('name').value;
-      const message = document.getElementById('message').value;
-      document.getElementById('formMessage').innerText = `Danke ${name}, deine Nachricht wurde gesendet!`;
-      document.getElementById('name').value = '';
-      document.getElementById('email').value = '';
-      document.getElementById('message').value = '';
-    }
-  </script>
+        <!-- Impressum Section -->
+        <div id="impressum" class="content-section">
+            <div class="impressum-section">
+                <h2>📋 Impressum</h2>
+                
+                <p>
+                    <strong>Deutsche Panzer Community (DPC)</strong><br>
+                    Owner: Zuko<br>
+                    E-Mail:info@deutsche-panzer-community@gmail.com <br>
+                    Hinweis: Diese Website dient rein zur Freizeit es wird kein gelddadurch eingenommen!<br>
+                    
+                </p>
 
+                <h3>Kontakt</h3>
+                <p>
+                    <strong>E-Mail:</strong> info.deutsche-panzer-community.de<br>
+                    <strong>Discord:</strong> <a href="https://discord.gg/AdDzVvvv" target="_blank">https://discord.gg/AdDzVvvv</a>
+                </p>
+
+                <h3>Haftungsausschluss</h3>
+                <p>
+                    <strong>Haftung für Inhalte:</strong><br>
+                    Als Diensteanbieter sind wir gemäß § 7 Abs.1 TMG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 TMG sind wir als Diensteanbieter jedoch nicht unter der Verpflichtung, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen.
+                </p>
+                <p>
+                    Verpflichtungen zur Entfernung oder Sperrung der Nutzung von Informationen nach den allgemeinen Gesetzen bleiben hiervon unberührt. Eine diesbezügliche Haftung ist jedoch erst ab dem Zeitpunkt der Kenntnis einer konkreten Rechtsverletzung möglich. Bei Bekanntwerden von entsprechenden Rechtsverletzungen werden wir diese Inhalte umgehend entfernen.
+                </p>
+
+                <p>
+                    <strong>Haftung für Links:</strong><br>
+                    Unser Angebot enthält Links zu externen Websites Dritter, auf deren Inhalte wir keinen Einfluss haben. Deshalb können wir für diese fremden Inhalte auch keine Gewähr übernehmen. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber der Seiten verantwortlich. Die verlinkten Seiten wurden zum Zeitpunkt der Verlinkung auf mögliche Rechtsverstöße überprüft. Rechtswidrige Inhalte waren zum Zeitpunkt der Verlinkung nicht erkennbar.
+                </p>
+
+                <h3>Urheberrecht</h3>
+                <p>
+                    Die durch die Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechtes bedürfen der schriftlichen Zustimmung des jeweiligen Autors bzw. Erstellers. Downloads und Kopien dieser Seite sind nur für den privaten, nicht kommerziellen Gebrauch gestattet.
+                </p>
+
+                <h3>Datenschutz</h3>
+                <p>
+                    Die Nutzung unserer Website ist in der Regel ohne Angabe personenbezogener Daten möglich. Soweit auf unseren Seiten personenbezogene Daten (beispielsweise Name, Anschrift oder E-Mail-Adressen) erhoben werden, erfolgt dies, soweit möglich, stets auf freiwilliger Basis. Diese Daten werden ohne Ihre ausdrückliche Zustimmung nicht an Dritte weitergegeben.
+                </p>
+                <p>
+                    Wir weisen darauf hin, dass die Datenübertragung im Internet (z.B. bei der Kommunikation per E-Mail) Sicherheitslücken aufweisen kann. Ein lückenloser Schutz der Daten vor dem Zugriff durch Dritte ist nicht möglich.
+                </p>
+
+                <h3>Discord Integration</h3>
+                <p>
+                    Diese Website nutzt Discord-Widgets zur Anzeige von Community-Informationen. Beim Laden dieser Widgets werden Daten an Discord übertragen. Weitere Informationen finden Sie in der Datenschutzerklärung von Discord: <a href="https://discord.com/privacy" target="_blank">https://discord.com/privacy</a>
+                </p>
+
+                <h3>World of Tanks</h3>
+                <p>
+                    Diese Community-Website steht in keiner offiziellen Verbindung zu Wargaming oder World of Tanks. World of Tanks ist ein Markenzeichen der Wargaming.net. Alle Rechte vorbehalten.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>🛡️ Deutsche Panzer Community</h3>
+                <p>Die führende deutsche World of Tanks Community mit über 150 aktiven Mitgliedern. Seit 2021 vereinen wir Panzer-Enthusiasten aus ganz Deutschland.</p>
+                <p><strong>Gegründet:</strong> 2021</p>
+                <p><strong>Mitglieder:</strong> 150+</p>
+                <p><strong>Fokus:</strong> Teamplay & Spaß</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>📞 Kontakt & Support</h3>
+                <p><strong>E-Mail:</strong> info.deutsche-panzer-community@gmail.com</p>
+                <p><strong>Discord:</strong> <a href="https://discord.gg/AdDzVvvv" target="_blank">discord.gg/AdDzVvvv</a></p>
+                <p><strong>Support-Zeiten:</strong> Täglich 18:00 - 22:00 Uhr</p>
+                <p><strong>Sprache:</strong> Deutsch</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2025 Deutsche Panzer Community (DPC). Alle Rechte vorbehalten.</p>
+            <p>World of Tanks ist ein Markenzeichen der Wargaming.net. Diese Website steht in keiner offiziellen Verbindung zu Wargaming.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Verschlüsselte Credentials (Base64 kodiert)
+        const credentials = {
+            u: btoa('Owner'),
+            p: btoa('admin')
+        };
+        let isLoggedIn = false;
+
+        // Matrix-Effekt erstellen
+        function createMatrixEffect() {
+            const matrixBg = document.getElementById('matrixBg');
+            const chars = '01ABCDEFGHIJKLMNOPQRSTUVWXYZ🛡️⚔️🎯';
+            for (let i = 0; i < 50; i++) {
+                const char = document.createElement('div');
+                char.className = 'matrix-char';
+                char.textContent = chars[Math.floor(Math.random() * chars.length)];
+                char.style.left = Math.random() * 100 + '%';
+                char.style.animationDelay = Math.random() * 8 + 's';
+                char.style.animationDuration = (Math.random() * 5 + 5) + 's';
+                matrixBg.appendChild(char);
+            }
+        }
+
+        // Erweiterte Partikel Animation
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 100;
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                const types = ['rust', 'metal', 'spark'];
+                const type = types[Math.floor(Math.random() * types.length)];
+                particle.className = `particle ${type}`;
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 20 + 's';
+                particle.style.animationDuration = (Math.random() * 15 + 15) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Discord Stats Animation
+        function animateDiscordStats() {
+            const memberCount = document.getElementById('memberCount');
+            const onlineCount = document.getElementById('onlineCount');
+            setInterval(() => {
+                const members = 145 + Math.floor(Math.random() * 20);
+                const online = 50 + Math.floor(Math.random() * 30);
+                if (memberCount) memberCount.textContent = members;
+                if (onlineCount) onlineCount.textContent = online;
+            }, 15000);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            createMatrixEffect();
+            createParticles();
+            animateDiscordStats();
+        });
+
+        function showTab(tabName) {
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => section.classList.remove('active'));
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function showLogin() {
+            if (isLoggedIn) {
+                logout();
+                return;
+            }
+            document.getElementById('loginModal').classList.add('active');
+            document.getElementById('errorMessage').style.display = 'none';
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+        }
+
+        function closeLogin() {
+            document.getElementById('loginModal').classList.remove('active');
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            if (btoa(username) === credentials.u && btoa(password) === credentials.p) {
+                isLoggedIn = true;
+                closeLogin();
+                document.querySelector('.login-btn').textContent = '✅ Abmelden';
+                // Zeige Admin-Buttons
+                document.querySelectorAll('.add-btn').forEach(btn => btn.classList.add('visible'));
+                // Zeige Delete-Buttons
+                document.querySelectorAll('.delete-btn').forEach(btn => btn.classList.add('visible'));
+                // Zeige Admin Tab
+                const adminTab = document.querySelector('.admin-tab');
+                if (adminTab) adminTab.style.display = 'inline-block';
+            } else {
+                document.getElementById('errorMessage').style.display = 'block';
+            }
+            return false;
+        }
+
+        function logout() {
+            isLoggedIn = false;
+            document.querySelector('.login-btn').textContent = '⚙️ Admin';
+            // Verstecke Admin-Buttons
+            document.querySelectorAll('.add-btn').forEach(btn => btn.classList.remove('visible'));
+            // Verstecke Delete-Buttons
+            document.querySelectorAll('.delete-btn').forEach(btn => btn.classList.remove('visible'));
+            // Verstecke Admin Tab
+            const adminTab = document.querySelector('.admin-tab');
+            if (adminTab) adminTab.style.display = 'none';
+        }
+
+        // Admin Functions
+        function approveApplication(btn) {
+            const applicationItem = btn.closest('.application-item');
+            const name = applicationItem.querySelector('.application-name').textContent;
+            if (confirm(`Bewerbung von ${name} annehmen?`)) {
+                applicationItem.style.background = 'rgba(34, 139, 34, 0.2)';
+                applicationItem.style.borderColor = '#228B22';
+                btn.textContent = '✅ Angenommen';
+                btn.disabled = true;
+                btn.nextElementSibling.style.display = 'none';
+                setTimeout(() => {
+                    applicationItem.remove();
+                }, 2000);
+            }
+        }
+
+        function rejectApplication(btn) {
+            const applicationItem = btn.closest('.application-item');
+            const name = applicationItem.querySelector('.application-name').textContent;
+            if (confirm(`Bewerbung von ${name} ablehnen?`)) {
+                applicationItem.style.background = 'rgba(220, 20, 60, 0.2)';
+                applicationItem.style.borderColor = '#DC143C';
+                btn.textContent = '❌ Abgelehnt';
+                btn.disabled = true;
+                btn.previousElementSibling.style.display = 'none';
+                setTimeout(() => {
+                    applicationItem.remove();
+                }, 2000);
+            }
+        }
+
+        // Ankündigungen
+        function showAddAnnouncement() {
+            const modal = document.getElementById('addAnnouncementModal');
+            if (modal) {
+                modal.classList.add('active');
+                document.getElementById('announcementTitle').value = '';
+                document.getElementById('announcementDate').value = '';
+                document.getElementById('announcementDesc').value = '';
+            }
+        }
+
+        function closeAddAnnouncement() {
+            const modal = document.getElementById('addAnnouncementModal');
+            if (modal) modal.classList.remove('active');
+        }
+
+        function handleAddAnnouncement(event) {
+            event.preventDefault();
+            const title = document.getElementById('announcementTitle').value;
+            const date = document.getElementById('announcementDate').value;
+            const desc = document.getElementById('announcementDesc').value;
+
+            const card = document.createElement('div');
+            card.className = 'announcement-card';
+            card.innerHTML = `
+                <button class="delete-btn visible" onclick="deleteAnnouncement(this)">❌</button>
+                <h3>${title}</h3>
+                <div class="date">${date}</div>
+                <p>${desc}</p>
+            `;
+            document.getElementById('announcementsGrid').appendChild(card);
+            closeAddAnnouncement();
+            return false;
+        }
+
+        function deleteAnnouncement(btn) {
+            if (confirm('Möchten Sie diese Ankündigung wirklich löschen?')) {
+                btn.closest('.announcement-card').remove();
+            }
+        }
+
+        // Roadmap
+        function showAddRoadmap() {
+            const modal = document.getElementById('addRoadmapModal');
+            if (modal) {
+                modal.classList.add('active');
+                document.getElementById('roadmapYear').value = '';
+                document.getElementById('roadmapTitle').value = '';
+                document.getElementById('roadmapDesc').value = '';
+            }
+        }
+
+        function closeAddRoadmap() {
+            const modal = document.getElementById('addRoadmapModal');
+            if (modal) modal.classList.remove('active');
+        }
+
+        function handleAddRoadmap(event) {
+            event.preventDefault();
+            const year = document.getElementById('roadmapYear').value;
+            const title = document.getElementById('roadmapTitle').value;
+            const desc = document.getElementById('roadmapDesc').value;
+
+            const item = document.createElement('div');
+            item.className = 'timeline-item';
+            item.innerHTML = `
+                <div class="timeline-content">
+                    <button class="delete-btn visible" onclick="deleteRoadmapItem(this)">❌</button>
+                    <div class="year">${year}</div>
+                    <h3>${title}</h3>
+                    <p>${desc}</p>
+                </div>
+                <div class="timeline-marker"></div>
+            `;
+            document.getElementById('timelineContainer').insertBefore(item, document.getElementById('timelineContainer').firstChild);
+            closeAddRoadmap();
+            return false;
+        }
+
+        function deleteRoadmapItem(btn) {
+            if (confirm('Möchten Sie diesen Meilenstein wirklich löschen?')) {
+                btn.closest('.timeline-item').remove();
+            }
+        }
+
+        // Modal schließen bei Klick außerhalb
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.remove('active');
+            }
+        }
+    </script>
 </body>
 </html>
