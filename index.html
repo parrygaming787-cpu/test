@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meine interaktive Website</title>
+  <style>
+    /* --- Grundlayout --- */
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f0f8ff;
+      color: #333;
+    }
+
+    header {
+      background-color: #00796b;
+      color: white;
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 1rem;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #80cbc4;
+    }
+
+    main {
+      padding: 2rem;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    p {
+      font-size: 1.1rem;
+      max-width: 700px;
+      margin: 0 auto 1.5rem auto;
+      line-height: 1.6;
+    }
+
+    button {
+      background-color: #00796b;
+      color: white;
+      border: none;
+      padding: 0.7rem 1.5rem;
+      border-radius: 20px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.3s;
+      margin: 0.5rem;
+    }
+
+    button:hover {
+      background-color: #004d40;
+    }
+
+    /* --- Kontaktformular --- */
+    form {
+      margin-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      max-width: 400px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    input, textarea {
+      padding: 0.7rem;
+      margin-bottom: 1rem;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+    }
+
+    /* --- Footer --- */
+    footer {
+      background-color: #004d40;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      margin-top: 2rem;
+    }
+
+    /* --- Fun Feature Box --- */
+    #funBox {
+      margin: 2rem auto;
+      padding: 1rem;
+      border: 2px dashed #00796b;
+      max-width: 300px;
+      border-radius: 15px;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      h1 { font-size: 2rem; }
+      nav a { display: block; margin: 0.5rem 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Willkommen auf meiner interaktiven Website</h1>
+    <nav>
+      <a href="#about">Über mich</a>
+      <a href="#contact">Kontakt</a>
+      <a href="#fun">Fun</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="about">
+      <h2>Über mich</h2>
+      <p>Dies ist eine kleine, interaktive Website. Du kannst Buttons klicken, das Kontaktformular benutzen oder ein kleines Fun-Feature ausprobieren. Alles ist minimalistisch und modern gestaltet.</p>
+    </section>
+
+    <section id="fun">
+      <h2>Fun Feature</h2>
+      <div id="funBox">
+        <p>Du hast <span id="clickCount">0</span> Mal geklickt!</p>
+        <button onclick="increaseCount()">Klick mich!</button>
+        <button onclick="changeColor()">Farbwechsel</button>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Kontaktformular</h2>
+      <form onsubmit="submitForm(event)">
+        <input type="text" id="name" placeholder="Dein Name" required>
+        <input type="email" id="email" placeholder="Deine E-Mail" required>
+        <textarea id="message" rows="4" placeholder="Deine Nachricht" required></textarea>
+        <button type="submit">Senden</button>
+      </form>
+      <p id="formMessage"></p>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Meine interaktive Website
+  </footer>
+
+  <script>
+    // --- Fun Feature JS ---
+    let count = 0;
+    function increaseCount() {
+      count++;
+      document.getElementById('clickCount').innerText = count;
+    }
+
+    function changeColor() {
+      const colors = ['#e0f7fa', '#ffe0b2', '#dcedc8', '#f8bbd0', '#fff9c4'];
+      const funBox = document.getElementById('funBox');
+      funBox.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+    }
+
+    // --- Kontaktformular JS ---
+    function submitForm(event) {
+      event.preventDefault();
+      const name = document.getElementById('name').value;
+      const message = document.getElementById('message').value;
+      document.getElementById('formMessage').innerText = `Danke ${name}, deine Nachricht wurde gesendet!`;
+      document.getElementById('name').value = '';
+      document.getElementById('email').value = '';
+      document.getElementById('message').value = '';
+    }
+  </script>
+
+</body>
+</html>
